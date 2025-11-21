@@ -1,0 +1,177 @@
+:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --box: #ffffff;
+  --input-bg: #fff;
+  --border: #e6e6e6;
+}
+
+html[data-theme="dark"] {
+  --bg: #1a1b1f;
+  --text: #dcdcdc;
+  --box: #242529;
+  --input-bg: #2c2d32;
+  --border: #3b3c41;
+}
+
+/* Base */
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.todo-app {
+  max-width: 640px;
+  margin: 2rem auto;
+  background: var(--box);
+  padding: 1.6rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+  position: relative;
+  transition: background 0.3s ease;
+}
+
+.theme-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font-size: 1.3rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 1.3rem;
+}
+
+/* Input section */
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.new-todo,
+.edit-input {
+  flex: 1;
+  padding: 0.65rem;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  border-radius: 6px;
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.add-btn {
+  padding: 0.6rem 1rem;
+  background: royalblue;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+/* Todo list */
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: border 0.3s ease;
+}
+
+.todo-item.completed .todo-label {
+  color: #777;
+  text-decoration: line-through;
+}
+
+.todo-label {
+  flex: 1;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+/* Action buttons */
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.edit-btn,
+.del-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  font-size: 1rem;
+  border-radius: 4px;
+  color: var(--text);
+  transition: background 0.2s ease;
+}
+
+.edit-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.del-btn:hover {
+  background: rgba(255, 0, 0, 0.1);
+}
+
+/* Footer */
+.footer {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.filters {
+  display: flex;
+  gap: 6px;
+}
+
+.filters a {
+  text-decoration: none;
+  color: var(--text);
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.filters a.selected {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.clear-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
